@@ -16,8 +16,8 @@ These are what make the numbers mean anything. Breaking one silently invalidates
    normalised, in one place, to spans in the *original* corpus, and the ground truth lives in those
    same coordinates. A metric computed over different units is not a comparison, and a scoring unit
    that changes with a rung makes the ladder's deltas incomparable to each other.
-2. **Frozen corpus.** One repository at one commit sha, vendored with provenance (source URL, commit,
-   fetch date, sha256). Arms are never run against a moving tree — except in the freshness measurement,
+2. **Frozen corpus.** One corpus at one revision, vendored with provenance (source URL, revision, fetch
+   date, sha256). Arms are never run against a moving corpus — except in the freshness measurement,
    where movement is the thing being measured.
 3. **Thresholds declared before running.** δ, the equivalence margin, and the metric for every cost
    axis are fixed before the first trial. Choosing a threshold after seeing numbers turns a null result
@@ -39,7 +39,7 @@ These are what make the numbers mean anything. Breaking one silently invalidates
 
 ## Layout
 
-Planned; nothing under `bench/` is written yet.
+Where each responsibility belongs.
 
 - `bench/corpus.py` — the frozen snapshot and its provenance (the source of truth)
 - `bench/units.py` — retrieval-unit normalisation, shared by every arm (invariant 1)
