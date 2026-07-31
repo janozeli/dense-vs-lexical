@@ -57,6 +57,14 @@ spread between repeats of an identical cell is unmeasurable and is reported as s
   turns *agent persistence compensates for a simple tool* — the field's central anecdote — into a
   measured delta.
 - **No LLM judge.** Success is decided against ground truth computed over the frozen corpus.
+- **The corpus is frozen, and says where it came from.** Vendored with source URL, revision, fetch date
+  and sha256. No arm is ever run against a moving corpus — except in the freshness measurement, where
+  the movement is the thing being measured.
+- **Determinism.** Fixed seeds, sorted iteration order, pinned model versions. A trial that cannot be
+  reproduced is not evidence.
+- **Every published figure is recomputable from the traces.** Each query, ranking, timing and cost is
+  written to JSONL under `runs/`, and any number in this README has to be derivable from those alone,
+  by someone who does not trust them.
 
 ## What this can and cannot claim
 
