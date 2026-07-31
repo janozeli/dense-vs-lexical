@@ -138,7 +138,7 @@ uv run ruff check . && uv run mypy bench && uv run pytest
 
 Scoped to finish. Anything not listed is deliberately out.
 
-- [ ] Corpus: one file, pinned with provenance
+- [x] Corpus: one file, fetched rather than vendored, pinned by sha256 (`uv run python -m bench.corpus`)
 - [ ] Scoring unit: spans in the original corpus, with a declared overlap criterion
 - [ ] Task set with ground truth computed over the frozen corpus, containing tasks some arm fails
 - [ ] δ declared, and the noise floor measured across repeats

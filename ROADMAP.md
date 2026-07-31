@@ -71,8 +71,6 @@ a technicality.
 
 Each gates code, not just prose.
 
-- **Corpus.** Which file, from where, at which revision. Large enough to separate the arms, obscure
-  enough that ground truth cannot be answered from the query alone.
 - **Scoring unit.** Span granularity in the original corpus, and the overlap criterion that decides
   whether a returned span counts as a hit. This is invariant 1 and it fixes the shape of the ground
   truth, so it comes first.
