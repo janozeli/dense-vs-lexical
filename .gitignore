@@ -7,3 +7,7 @@ __pycache__/
 .env
 runs/
 data/index/
+
+# The corpus is fetched, not vendored. Its provenance is.
+data/corpus/*
+!data/corpus/*.meta.json
