@@ -31,8 +31,9 @@ Constraints:
 - Coordinates are in the **original** corpus, never in units a rung produces. This is what keeps a rung
   from invalidating this artifact.
 - Ground truth is computed or verified against the corpus, not asserted from memory. No LLM judge.
-- Queries are the kind a developer actually issues. A task set drawn from what is easy to grade measures
-  a distribution nobody has.
+- Queries are the kind someone actually issues against these docs — a configuration key half
+  remembered, a behaviour described in their own words, a flag whose exact name they do not have. A
+  task set drawn from what is easy to grade measures a distribution nobody has.
 - The set must contain tasks that a plain substring search fails. A task every arm answers carries no
   information about retrieval and inflates every arm's score equally.
 

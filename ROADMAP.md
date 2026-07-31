@@ -13,7 +13,7 @@ Three arms, each as it is actually deployed, each answering from **one** query. 
 | arm | what it is |
 | --- | --- |
 | `grep` | ripgrep over the corpus. No index, no ranking, no query processing. |
-| `bm25` | a lexical index built for code: identifier-aware analyzer, BM25 ranking, top-k |
+| `bm25` | a lexical index built for this corpus: analyzer that keeps identifiers intact, BM25 ranking, top-k |
 | `hybrid` | a vector database in its shipped hybrid configuration — dense fused with its own sparse side |
 
 Two properties of stage 0 that the rest depends on:
@@ -60,12 +60,16 @@ first run, on the same rule as δ.
 | --- | --- |
 | cost | index build time, storage, embedding spend, query latency, spend per query |
 | complexity | dependency count and transitive closure, runtime components, lines of code and config |
-| maintenance | reindex cost per commit, incremental or full, staleness window, configuration surface |
+| maintenance | reindex cost per revision, incremental or full, staleness window, configuration surface |
 
-**Freshness is measurable and is the axis both camps skip.** Replay a commit history over the corpus and
-record, per arm, what reindexing costs per commit and how long the index answers with plausible wrong
-results before it catches up. `grep` is current by construction at zero cost, and that is a result, not
-a technicality.
+**Freshness is measurable and is the axis both camps skip.** Replay successive published revisions of
+the corpus and record, per arm, what reindexing costs each time and how long the index answers with
+plausible wrong results before it catches up. `grep` is current the moment the file is replaced, at zero
+cost, and that is a result rather than a technicality.
+
+Revisions are available: `bench/corpus.py` refuses a payload whose digest is not the recorded one, so a
+moved upstream is detected rather than absorbed, and each detection is a revision boundary to measure
+across.
 
 ## Open decisions, before any of it is runnable
 
@@ -74,8 +78,8 @@ Each gates code, not just prose.
 - **Scoring unit.** Span granularity in the original corpus, and the overlap criterion that decides
   whether a returned span counts as a hit. This is invariant 1 and it fixes the shape of the ground
   truth, so it comes first.
-- **Task set.** Queries of the kind a developer actually issues, with ground truth computed over the
-  frozen corpus — and hard enough that some arm fails. If every arm answers everything, the quality
+- **Task set.** Queries of the kind someone actually issues against these docs, with ground truth
+  computed over the frozen corpus — and hard enough that some arm fails. If every arm answers everything, the quality
   axis collapses and convergence becomes untestable by ceiling effect rather than demonstrated.
 - **δ, and the noise floor under it.** The equivalence margin, chosen for practical relevance, plus the
   spread between repeats of an identical cell. If the spread exceeds δ, nothing can be concluded in
@@ -91,8 +95,8 @@ run does not spend on.
 | rung | `grep` | `bm25` | `hybrid` |
 | --- | --- | --- | --- |
 | query processing (natural language → pattern or terms) | its central cost | term extraction | multi-query, expansion |
-| code-aware analyzer (camelCase, snake_case, identifiers) | `-w`, alternation | identifier tokenizer | the product's sparse side |
-| structural filter (path, extension, symbol kind) | `--glob` | field filter | metadata filter |
+| analyzer that keeps identifiers intact (`settings.json`, `PreToolUse`) | `-w`, alternation | identifier tokenizer | the product's sparse side |
+| structural filter (section, heading depth, block kind) | `--glob` after decomposition | field filter | metadata filter |
 | context expansion around a hit | `-C` | neighbouring units | neighbouring chunks |
 | reranking over top-k | applies | applies | applies |
 | corpus enrichment before indexing | — | applies | applies |

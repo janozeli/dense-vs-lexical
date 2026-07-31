@@ -1,9 +1,9 @@
 # dense-vs-lexical
 
-A benchmark measuring what a vector database's hybrid retrieval returns over lexical search on code,
-and what each arm costs to run and to keep running.
+A benchmark measuring what a vector database's hybrid retrieval returns over lexical search on
+technical documentation, and what each arm costs to run and to keep running.
 
-Three arms: `grep` (ripgrep, no index), `bm25` (lexical index built for code), `hybrid` (a vector
+Three arms: `grep` (ripgrep, no index), `bm25` (lexical index built for the corpus), `hybrid` (a vector
 database in its shipped configuration). `dense` in the repository name is the public label for
 `hybrid`.
 
