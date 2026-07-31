@@ -1,8 +1,8 @@
 {
-  "filename": "llms-full.txt",
+  "filename": "claude-code-docs.md",
   "url": "https://code.claude.com/docs/llms-full.txt",
   "label": "Claude Code",
-  "fetched_at": "2026-07-31T16:18:35+00:00",
+  "fetched_at": "2026-07-31T16:27:15+00:00",
   "sha256": "2becf1d8dd9751d616846466721ad2a6455f22d5bcf1a0600061a30628c9086c",
   "bytes": 6556407,
   "lines": 78605

@@ -23,7 +23,7 @@ This repository is the measurement, not the answer. **There are no results yet.*
 [Claude Code's `llms-full.txt`](https://code.claude.com/docs/llms-full.txt): the documentation set
 published as one file for a model to read — prose interleaved with setting keys, flag names and JSON
 snippets, several megabytes of it. The revision under test, with its exact size and digest, is in
-[`data/corpus/llms-full.txt.meta.json`](data/corpus/llms-full.txt.meta.json).
+[`data/corpus/claude-code-docs.md.meta.json`](data/corpus/claude-code-docs.md.meta.json).
 
 Chosen for three reasons:
 

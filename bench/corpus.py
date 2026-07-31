@@ -35,7 +35,7 @@ class Source(NamedTuple):
 
 
 SOURCES: tuple[Source, ...] = (
-    Source("llms-full.txt", "https://code.claude.com/docs/llms-full.txt", "Claude Code"),
+    Source("claude-code-docs.md", "https://code.claude.com/docs/llms-full.txt", "Claude Code"),
 )
 
 Meta = dict[str, str | int]
