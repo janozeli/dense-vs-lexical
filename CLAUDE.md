@@ -7,15 +7,19 @@ Three arms: `grep` (ripgrep, no index), `bm25` (lexical index built for code), `
 database in its shipped configuration). `dense` in the repository name is the public label for
 `hybrid`.
 
-**The design and the reasons for it live in [README.md](README.md) and [ROADMAP.md](ROADMAP.md).** Do
-not restate them here — a rule kept in two places diverges at the first edit. A constraint earns a
-place in this file when there is code it governs and a test that enforces it; an invariant without a
-test is an intention.
+**The design and the reasons for it live in [README.md](README.md) and [ROADMAP.md](ROADMAP.md); how a
+run flows is in [pipeline/README.md](pipeline/README.md).** Do not restate them here — a rule kept in
+two places diverges at the first edit. A constraint earns a place in this file when there is code it
+governs and a test that enforces it; an invariant without a test is an intention.
+
+Start at `pipeline/README.md` to find the step, then read that step's contract if it has one. Steps
+without a contract file are deterministic and declare their inputs and outputs in code.
 
 ## Layout
 
 Where each responsibility belongs.
 
+- `pipeline/` — the step map, the review gates, and contracts for the steps a human reviews
 - `bench/corpus.py` — the frozen snapshot and its provenance (the source of truth)
 - `bench/units.py` — normalisation of every arm's output to the scoring unit
 - `bench/arms/` — one module per arm, each behind the same query → ranked units interface
