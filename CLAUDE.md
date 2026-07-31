@@ -11,10 +11,11 @@ database in its shipped configuration). `dense` in the repository name is the pu
 
 These are what make the numbers mean anything. Breaking one silently invalidates the experiment.
 
-1. **One retrieval unit across arms.** A vector database returns chunks, ripgrep returns lines, a
-   lexical index returns whatever was indexed. A metric computed over different units is not a
-   comparison. Every arm's output is normalised to the declared unit before scoring, in one place, and
-   the ground truth is expressed in that same unit.
+1. **Indexing unit varies; scoring unit does not.** How each arm cuts the corpus is part of what is
+   under test and moves along the ladder. How relevance is judged cannot move: every arm's output is
+   normalised, in one place, to spans in the *original* corpus, and the ground truth lives in those
+   same coordinates. A metric computed over different units is not a comparison, and a scoring unit
+   that changes with a rung makes the ladder's deltas incomparable to each other.
 2. **Frozen corpus.** One repository at one commit sha, vendored with provenance (source URL, commit,
    fetch date, sha256). Arms are never run against a moving tree — except in the freshness measurement,
    where movement is the thing being measured.
@@ -32,6 +33,9 @@ These are what make the numbers mean anything. Breaking one silently invalidates
    stack; it does not share the `bm25` arm's index. The consequence is a limit on claims, recorded in
    the README: the gap between the arms is not the contribution of the dense component. Optimisations
    that isolate factors belong on the stage 1 ladder, one toggle at a time, never bundled.
+9. **Stage 0 is single-shot for every arm.** The hybrid product ships as retrieve-then-answer and
+   `grep` only works by iterating; granting the loop to one and not the other is a straw man in both
+   directions. Iteration is a rung, given to all three at once and measured as a delta.
 
 ## Layout
 
