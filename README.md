@@ -21,8 +21,9 @@ This repository is the measurement, not the answer. **There are no results yet.*
 ## The corpus
 
 [Claude Code's `llms-full.txt`](https://code.claude.com/docs/llms-full.txt): the documentation set
-published as one file for a model to read. 6.5 MB, 78,605 lines, prose interleaved with setting keys,
-flag names and JSON snippets. Pinned at one revision by sha256.
+published as one file for a model to read — prose interleaved with setting keys, flag names and JSON
+snippets, several megabytes of it. The revision under test, with its exact size and digest, is in
+[`data/corpus/llms-full.txt.meta.json`](data/corpus/llms-full.txt.meta.json).
 
 Chosen for three reasons:
 
