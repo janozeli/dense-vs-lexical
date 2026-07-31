@@ -49,8 +49,9 @@ spread between repeats of an identical cell is unmeasurable and is reported as s
   starting point *conservative* for the hypothesis: it takes away what helps `grep` most.
 - **Indexing unit varies, scoring unit does not.** How each arm cuts the corpus is part of what is
   under test. How relevance is judged cannot be: every arm's output is normalised to spans in the
-  original corpus before scoring, and the ground truth lives in those same coordinates. Otherwise
-  deltas along the ladder are not comparable to each other.
+  original corpus before scoring, and the ground truth lives in those same coordinates. It buys two
+  things: deltas along the ladder stay comparable to each other, and a rung never invalidates the
+  answers — so the ground truth is authored once and every rung re-runs only the machinery.
 - **Stage 0 is single-shot; the agent loop is a rung.** The hybrid product ships as retrieve-then-answer
   and `grep` only works by iterating, so granting the loop to one and not the other would be a straw
   man in both directions. All three start at one query, and iteration is then given to all three. That

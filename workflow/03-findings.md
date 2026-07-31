@@ -1,4 +1,4 @@
-# Step 8 — Findings
+# Stage 03 — Findings
 
 Turning aggregates into the claims the README makes, including the ones that did not survive.
 
@@ -6,7 +6,7 @@ Turning aggregates into the claims the README makes, including the ones that did
 
 - **Layer 3** — [README.md](../README.md), *Hypothesis* and *What this can and cannot claim*: δ, the
   registered prediction, and the claims the design cannot support.
-- **Layer 4** — `results/` aggregates from step 7, and `runs/` traces.
+- **Layer 4** — `results/` aggregates written by the harness, and the `runs/` traces behind them.
 
 ## Process
 

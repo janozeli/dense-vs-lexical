@@ -1,7 +1,7 @@
-# Step 1 — Ground truth
+# Stage 01 — Ground truth
 
-Authoring the task set and the spans that answer it. This is the step the whole benchmark inherits, and
-the one no later step can repair.
+Authoring the task set and the spans that answer it. This is what the whole benchmark inherits, and
+what nothing downstream can repair.
 
 ## Inputs
 
